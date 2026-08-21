@@ -1,0 +1,203 @@
+/* ═══════════════════════════════════════════════
+   100 DAYS — Animations & effects
+   ═══════════════════════════════════════════════ */
+
+/* ─────────── Scroll Reveal system ─────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition:
+    opacity .9s var(--ease-out),
+    transform .9s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered entrance */
+.stagger > * {
+  opacity: 0;
+  transform: translateY(22px) scale(.97);
+  transition:
+    opacity .8s var(--ease-out),
+    transform .8s var(--ease-out);
+}
+.stagger.visible > * { opacity: 1; transform: translateY(0) scale(1); }
+.stagger.visible > *:nth-child(1)  { transition-delay: .05s; }
+.stagger.visible > *:nth-child(2)  { transition-delay: .13s; }
+.stagger.visible > *:nth-child(3)  { transition-delay: .21s; }
+.stagger.visible > *:nth-child(4)  { transition-delay: .29s; }
+.stagger.visible > *:nth-child(5)  { transition-delay: .37s; }
+.stagger.visible > *:nth-child(6)  { transition-delay: .45s; }
+.stagger.visible > *:nth-child(7)  { transition-delay: .53s; }
+.stagger.visible > *:nth-child(8)  { transition-delay: .61s; }
+
+/* ─────────── Keyframes ─────────── */
+@keyframes text-shimmer {
+  to { background-position: 220% center; }
+}
+
+@keyframes aurora-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(4%, 3%) scale(1.08); }
+}
+
+/* ─────────── Background orbs ─────────── */
+@keyframes orb-a {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(9vw, 7vh) scale(1.18); }
+}
+
+@keyframes orb-b {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-8vw, 10vh) scale(.85); }
+}
+
+@keyframes orb-c {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(6vw, -8vh) scale(1.22); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-orbs i { animation: none; }
+}
+
+/* ─────────── Lily bag intro ─────────── */
+@keyframes title-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
+}
+
+@keyframes bag-wiggle {
+  0%   { transform: rotate(0); }
+  25%  { transform: rotate(-5deg) scale(1.03); }
+  50%  { transform: rotate(4deg); }
+  75%  { transform: rotate(-2deg); }
+  100% { transform: rotate(0); }
+}
+
+@keyframes lily-release {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.25) rotate(0deg);
+  }
+  25% { opacity: 1; }
+  100% {
+    opacity: 1;
+    transform:
+      translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -120px)))
+      scale(1)
+      rotate(var(--rot, 0deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-title { animation: none; opacity: 1; transform: none; }
+  .intro-hint { animation: none; }
+}
+
+@keyframes scroll-dot {
+  0%   { opacity: 0; transform: translateY(0); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(.82); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bubble-in {
+  0%   { opacity: 0; transform: translateY(12px) scale(.92); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .5; }
+  30%           { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-9px); }
+  40%      { transform: translateX(8px); }
+  60%      { transform: translateX(-6px); }
+  80%      { transform: translateX(4px); }
+}
+
+@keyframes reason-swap {
+  0%   { opacity: 0; transform: translateY(18px) rotateX(24deg); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Hero stagger — after loader finishes */
+.hero-inner.reveal.visible .hero-script,
+.hero-inner.reveal.visible .hero-names,
+.hero-inner.reveal.visible .hero-count,
+.hero-inner.reveal.visible .hero-sub,
+.hero-inner.reveal.visible .hero-cta {
+  opacity: 0;
+  transform: translateY(26px);
+  animation: hero-rise 1s var(--ease-out) forwards;
+}
+.hero-inner.reveal.visible .hero-script { animation-delay: .15s; }
+.hero-inner.reveal.visible .hero-names  { animation-delay: .35s; }
+.hero-inner.reveal.visible .hero-count  { animation-delay: .55s; }
+.hero-inner.reveal.visible .hero-sub    { animation-delay: .8s; }
+.hero-inner.reveal.visible .hero-cta    { animation-delay: 1.05s; }
+
+@keyframes hero-rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Golden heart burst — celebration moments */
+.burst-heart {
+  position: fixed;
+  z-index: 96;
+  pointer-events: none;
+  font-size: 22px;
+  animation: burst-fly 1.15s var(--ease-out) forwards;
+}
+
+@keyframes burst-fly {
+  0%   { opacity: 1; transform: translate(-50%, -50%) scale(.6) rotate(0deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--bx, 0px)), calc(-50% + var(--by, -90px))) scale(1.25) rotate(var(--br, 20deg)); }
+}
+
+/* ─────────── Reduced motion ─────────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal, .stagger > * {
+    opacity: 1;
+    transform: none;
+  }
+}
